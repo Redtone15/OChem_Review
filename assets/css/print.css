@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Print / PDF — light, linear, every chapter and every mechanism step
+   ========================================================================== */
+@page {
+  size: A4;
+  margin: 15mm 13mm;
+}
+
+@media print {
+  :root {
+    --paper: #fff;
+    --sheet: #fff;
+    --ink: #000;
+    --body: #111;
+    --muted: #444;
+    --faint: #777;
+    --line: #999;
+    --line-soft: #ccc;
+    --wash: #f4f4f4;
+    --accent: #000;
+    --accent-2: #000;
+    --accent-wash: #eee;
+  }
+
+  html, body { background: #fff !important; color: #000 !important; }
+  body { font-size: 9.8pt; line-height: 1.5; }
+
+  .spine, .progress, .to-top, .search-overlay, .skip,
+  .mast-hint, .terms-tools, .chain-hint, .chain-track, .section-link,
+  .search-trigger, .spine-reveal { display: none !important; }
+
+  /* Transient search destination marks never tint a printed page. */
+  mark.search-hit { background: transparent !important; color: inherit !important; box-shadow: none !important; }
+
+  .sheet { margin-left: 0 !important; transform: none !important; }
+  .sheet-inner { max-width: none !important; padding: 0 !important; contain: none !important; }
+
+  /* masthead as a cover */
+  .masthead {
+    grid-template-columns: 1fr !important;
+    gap: 10pt !important;
+    border-bottom: 1.5pt solid #000 !important;
+    padding-bottom: 10pt !important;
+  }
+  .mast-kicker { color: #000 !important; }
+  .mast-title { font-size: 30pt !important; line-height: 1 !important; }
+  .mast-outline { color: #000 !important; -webkit-text-stroke: 0 !important; }
+  .mast-sub { font-size: 9pt !important; }
+  .mast-spec {
+    display: flex !important; gap: 14pt !important;
+    border-left: 0 !important; padding-left: 0 !important;
+    margin-top: 6pt;
+  }
+  .spec-row { display: flex; gap: 4pt; font-size: 7pt; }
+  .spec-row b { color: #000; }
+
+  /* chapters */
+  .chapter { break-before: page; page-break-before: always; padding-top: 0; margin-top: 0; }
+  .chapter:first-of-type { break-before: auto; page-break-before: auto; }
+  .chapter-head { border-top: 1pt solid #000; padding-top: 8pt; grid-template-columns: 60px 1fr; gap: 12pt; }
+  .chapter-index { font-size: 48pt !important; color: #e4e4e4 !important; -webkit-text-stroke: 0 !important; }
+  .chapter-syllabus { color: #000 !important; }
+  .chapter-title { font-size: 19pt !important; }
+  .chapter-lede { font-size: 9pt !important; color: #222 !important; }
+  .chapter-count { color: #444 !important; }
+  .chapter-brief { background: #fafafa !important; border-color: #999 !important; border-left-color: #000 !important; }
+
+  /* sections */
+  .note-section { margin-top: 20pt; break-inside: auto; }
+  .section-head { border-top: 0.6pt solid #999; padding-top: 6pt; grid-template-columns: 34pt 1fr 0; }
+  .section-num { color: #000 !important; }
+  .section-title { font-size: 14pt !important; break-after: avoid; }
+  .section-body { padding-left: 34pt; }
+  .subhead { margin: 12pt 0 5pt; font-size: 10.5pt; break-after: avoid; }
+  .subhead::before { background: #000 !important; }
+
+  h3, h4, h5 { break-after: avoid; }
+
+  /* text */
+  .prose { max-width: none; font-size: 9.6pt; line-height: 1.5; color: #111; }
+  .prose p { margin: 0 0 5pt; }
+  .note-card li, .note-card p, .reaction-value, .def-body,
+  .accordion-body p, .accordion-body li, .callout p,
+  .chain-panel p, .table-caption, .data-table td {
+    font-size: 8.8pt !important;
+    color: #111 !important;
+  }
+  .data-table thead th { color: #000 !important; font-size: 7pt !important; }
+  .data-table { min-width: 0 !important; }
+  .table-wrap { overflow: visible !important; border-color: #999 !important; }
+  .data-table tbody tr:hover td { background: transparent !important; }
+
+  .content-block { background: #bbb !important; border-color: #bbb !important; }
+  .note-card, .callout, .reaction, .diagram-card, .chain, .chain-panel,
+  .accordion, .table-wrap, .terms, .recap {
+    background: #fff !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .note-card.tint { background: #f6f6f6 !important; }
+  .callout { background: #f6f6f6 !important; border-left-color: #000 !important; }
+  .callout-title { color: #000 !important; }
+  .recap { background: #f6f6f6 !important; }
+  .recap-kicker, .terms-kicker, .brief-kicker { color: #000 !important; }
+  .recap ul { columns: 2; }
+
+  /* equations */
+  .equation { background: #f7f7f7 !important; border-color: #bbb !important; border-left-color: #000 !important; font-size: 9pt; }
+  .eq-cond { color: #333 !important; }
+  .eq-line { background: #333 !important; }
+  .eq-line::after { border-left-color: #333 !important; }
+  .eq-note { color: #333 !important; }
+
+  /* terms */
+  .terms { break-before: auto; margin-top: 26pt; border-top: 1pt solid #000; }
+  .terms-grid { grid-template-columns: repeat(3, 1fr) !important; background: #bbb !important; border-color: #bbb !important; }
+  .terms-head { margin-bottom: 4pt; }
+  .def-term { font-size: 6.8pt !important; color: #000 !important; }
+  .def-body { font-size: 7.6pt !important; }
+
+  /* mechanisms — flatten the console for paper */
+  .mech, .mech-head, .mech-stage, .mech-foot {
+    background: #fff !important; color: #000 !important; border-color: #999 !important;
+  }
+  .mech-head { border-bottom: 0.6pt solid #999 !important; }
+  .mech-head h4 { color: #000 !important; font-size: 10pt !important; }
+  .mech-head p, .mech-kicker { color: #333 !important; border-color: #999 !important; }
+  .mech-eq { background: #f5f5f5 !important; border-color: #ccc !important; color: #000 !important; font-size: 8.8pt !important; }
+  .mech-note, .mech-note strong { color: #111 !important; }
+  .mech-step { display: block !important; margin-bottom: 8pt; break-inside: avoid; }
+  .mech-step-label { color: #000 !important; }
+  .step-badge { background: #000 !important; color: #fff !important; }
+  .mech-foot { display: none !important; }
+
+  /* tabs and routes: show everything */
+  .tab-list { display: none !important; }
+  .tab-panel[hidden] { display: block !important; }
+  .chain-panel[hidden] { display: block !important; }
+  .chain-panel { margin-bottom: 6pt; break-inside: avoid; }
+  .accordion { break-inside: avoid; }
+
+  /* diagrams */
+  .diagram-canvas { background: #fafafa !important; }
+  .chem-svg .svg-label, .chem-svg .svg-sub, .chem-svg .svg-note,
+  .chem-svg .svg-accent { fill: #000 !important; }
+  .chem-svg .svg-bond { stroke: #333 !important; }
+  .chem-svg .svg-ghost { stroke: #777 !important; }
+  .chem-svg .svg-pi { fill: #ddd !important; opacity: 1 !important; }
+  .chem-svg .svg-node { fill: #fff !important; stroke: #333 !important; }
+  .chem-svg .svg-node-dot { fill: #000 !important; }
+  .chem-svg .svg-divider { stroke: #bbb !important; }
+  .chem-svg .svg-wedge { fill: #333 !important; stroke: none !important; }
+  .chem-svg .svg-dash-bond { stroke: #333 !important; stroke-dasharray: 5 4 !important; }
+  .chem-svg .svg-curve { stroke: #000 !important; fill: none !important; }
+  .chem-svg .svg-curve-head { fill: #000 !important; stroke: none !important; }
+  .chem-svg .svg-rxn { stroke: #333 !important; }
+  .chem-svg .svg-rxn-head { fill: #000 !important; stroke: none !important; }
+  .fv-caption, .diagram-head p, .diagram-key { color: #444 !important; }
+
+  /* footer */
+  .doc-footer { margin-top: 26pt; border-top: 1pt solid #000; }
+  .df-note, .df-meta { color: #444 !important; }
+
+  a { color: #000 !important; text-decoration: none; }
+  ::selection { background: #ddd; color: #000; }
+
+  /* mechanism figures — light paper rendering */
+  .mech-figure-canvas { background: #fafafa !important; border-color: #ccc !important; overflow: visible !important; }
+  .mech-svg { min-width: 0 !important; width: 100% !important; }
+  .svg-stage-caption, .svg-stage-note, .svg-charge, .svg-mark, .svg-curve-head-alt { fill: #000 !important; }
+  .svg-stage-divider { stroke: #bbb !important; }
+  .mech-figure[data-active-stage] [data-stage] { opacity: 1 !important; }
+  .mech-figure-caption { color: #333 !important; }
+
+  /* mechanism figure uploads — keep the chosen picture, hide the controls */
+  .mech-figure[data-custom] .mech-figure-canvas { background: #fff !important; }
+  .mech-figure[data-custom] .mech-svg { display: none !important; }
+  .mech-figure[data-custom] .mech-user-image {
+    display: block !important;
+    width: 100% !important;
+    max-height: 230mm !important;
+    background: #fff !important;
+    border-color: #ccc !important;
+  }
+  .mech-upload-bar, .mech-upload-input, .mech-upload-status { display: none !important; }
+}

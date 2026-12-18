@@ -1,0 +1,641 @@
+/* ==========================================================================
+   CIE AS Level Chemistry Notes — core
+   Tokens · page shell · fixed vertical spine · masthead · chapters · sections
+   ========================================================================== */
+
+:root {
+  --paper: #e8eaed;
+  --sheet: #fbfbfa;
+  --ink: #0f1215;
+  --body: #343b42;
+  --muted: #6d757d;
+  --faint: #9aa2aa;
+  --line: #d9dde2;
+  --line-soft: #e7eaee;
+  --wash: #f2f4f6;
+  --accent: #2444e0;
+  --accent-2: #e94f26;
+  --accent-wash: #e9edfc;
+
+  --spine: #0a0d10;
+  --spine-2: #0f1418;
+  --spine-line: #242c34;
+  --spine-text: #c7ced6;
+  --spine-muted: #79838d;
+  --spine-bright: #f2f5f8;
+
+  --display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --body-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --spine-w: 300px;
+  --radius: 2px;
+  --shadow: 0 24px 70px rgba(10, 13, 16, .28);
+
+  /* Single source of truth for anchor landings. assets/js/app.js reads this
+     token (ANCHOR_OFFSET) and subtracts it from every explicit jump; the html
+     scroll-padding-top below is the only CSS rule that carries it, for native
+     fragment navigation. Deliberately NO element has the same value as a
+     scroll-margin-top: scroll-padding and scroll-margin add up on native
+     #fragment jumps, so carrying both would land them 144px low while
+     app.js keeps jumping 72px. */
+  --anchor-offset: 72px;
+}
+
+[data-theme="dark"] {
+  --paper: #050708;
+  --sheet: #0c0f12;
+  --ink: #eef1f4;
+  --body: #c3cad1;
+  --muted: #8b949d;
+  --faint: #5d666f;
+  --line: #232a31;
+  --line-soft: #191f25;
+  --wash: #11161b;
+  --accent: #8098ff;
+  --accent-2: #ff6b45;
+  --accent-wash: #151d36;
+
+  --spine: #07090b;
+  --spine-2: #0e1318;
+  --spine-line: #1c232a;
+  --spine-text: #c2c9d1;
+  --spine-muted: #6f7a84;
+  --spine-bright: #f2f5f8;
+}
+
+/* ---------- reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  /* The only CSS place carrying the offset. app.js jumps with an explicit
+     window.scrollTo, which ignores this padding, so it is not applied twice.
+     It exists for native anchor navigation and scrollIntoView: the browser's
+     own first-load #fragment reveal, links when the JS is off or not loaded,
+     and any other scrollIntoView. Element scroll-margin-top is intentionally
+     left unset (see --anchor-offset above). */
+  scroll-padding-top: var(--anchor-offset);
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--sheet);
+  color: var(--body);
+  font-family: var(--body-font);
+  font-size: 15.5px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  font-family: var(--display);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+
+p { margin: 0 0 1em; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+
+::selection { background: var(--accent); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: fixed; left: 12px; top: -60px; z-index: 300;
+  padding: 8px 14px; background: var(--ink); color: var(--sheet);
+  font-family: var(--mono); font-size: 10px; text-decoration: none;
+  transition: top .18s;
+}
+.skip:focus { top: 10px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- progress ---------- */
+.progress {
+  position: fixed; top: 0; left: var(--spine-w); right: 0; height: 2px;
+  background: var(--line); z-index: 90; pointer-events: none;
+}
+.progress span {
+  display: block; height: 100%; width: 0;
+  background: var(--accent-2);
+  transition: width .1s linear;
+}
+
+/* ---------- spine ---------- */
+.spine {
+  position: fixed; inset: 0 auto 0 0; z-index: 80;
+  width: var(--spine-w);
+  display: flex; flex-direction: column;
+  background-color: var(--spine);
+  border-right: 1px solid var(--spine-line);
+  color: var(--spine-text);
+}
+
+.spine-head {
+  padding: 22px 18px 16px;
+  border-bottom: 1px solid var(--spine-line);
+}
+
+.spine-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+}
+.spine-top .brand { flex: 1; min-width: 0; }
+.spine-collapse {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; width: 24px; height: 24px; padding: 0;
+  background: transparent; border: 1px solid var(--spine-line);
+  color: var(--spine-muted); cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.spine-collapse:hover {
+  border-color: var(--accent); color: #fff; background: rgba(255,255,255,.06);
+}
+.spine-collapse svg { width: 12px; height: 12px; }
+
+.brand {
+  display: flex; align-items: center; gap: 11px;
+  text-decoration: none;
+}
+.brand-mark {
+  width: 34px; height: 34px; flex-shrink: 0;
+  color: var(--accent);
+  fill: none;
+}
+.brand-name {
+  display: block;
+  font-family: var(--display); font-size: 15px; font-weight: 600;
+  color: var(--spine-bright); letter-spacing: -.015em;
+}
+.brand-meta {
+  display: block; margin-top: 3px;
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .09em;
+  color: var(--spine-muted);
+}
+
+.search-trigger {
+  display: flex; align-items: center; gap: 9px;
+  width: 100%; margin-top: 16px; padding: 9px 10px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid var(--spine-line);
+  color: var(--spine-text); cursor: pointer; text-align: left;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.search-trigger:hover {
+  border-color: var(--accent); color: #fff;
+  background: rgba(255,255,255,.06);
+}
+.search-trigger .icon { width: 12px; height: 12px; flex-shrink: 0; }
+.search-trigger-text { flex: 1; }
+
+.spine-reveal {
+  /* Sits underneath the moving spine, so the button is uncovered by the
+     sidebar's edge instead of popping on top of it during the collapse. */
+  position: fixed; top: 14px; left: 14px; z-index: 79;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 10px; cursor: pointer;
+  background: var(--spine); border: 1px solid var(--spine-line);
+  color: var(--spine-bright);
+  font-family: var(--mono); font-size: 9px; letter-spacing: .06em;
+  box-shadow: 0 6px 20px rgba(0,0,0,.22);
+  transition: border-color .15s, color .15s;
+}
+.spine-reveal:hover { border-color: var(--accent-2); color: #fff; }
+.spine-reveal svg { width: 13px; height: 13px; flex-shrink: 0; }
+.spine-reveal[hidden] { display: none; }
+
+/* Settled collapsed state. While app.js animates the change it removes the
+   data-spine attribute and carries both elements with inline transforms, so
+   these rules only supply the resting position and hide the off-screen spine
+   from focus, pointers and assistive technology once the move is complete. */
+html[data-spine="collapsed"] .spine {
+  transform: translateX(-100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+html[data-spine="collapsed"] .sheet { margin-left: 0; }
+html[data-spine="collapsed"] .progress { left: 0; }
+html[data-spine-motion] .spine { pointer-events: none; will-change: transform; }
+html[data-spine-motion] .sheet { will-change: transform; }
+
+.kbd {
+  display: inline-block;
+  font-family: var(--mono); font-size: 9px; line-height: 1.4;
+  padding: 1px 5px; border: 1px solid var(--line);
+  color: var(--muted); background: var(--sheet);
+}
+.spine .kbd { border-color: var(--spine-line); background: transparent; color: var(--spine-muted); }
+
+/* spine nav */
+.spine-nav {
+  flex: 1 1 auto;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 10px 0 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--spine-line) transparent;
+}
+.spine-nav::-webkit-scrollbar { width: 7px; }
+.spine-nav::-webkit-scrollbar-thumb { background: var(--spine-line); }
+
+.chapter-group { border-bottom: 1px solid var(--spine-line); }
+
+.chapter-toggle {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 12px 18px;
+  background: none; border: 0; cursor: pointer; text-align: left;
+  color: var(--spine-text);
+}
+.chapter-toggle:hover { background: rgba(255,255,255,.03); }
+.cg-num {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em;
+  color: var(--spine-muted); flex-shrink: 0;
+}
+.cg-title {
+  flex: 1; font-family: var(--display); font-size: 12.5px; font-weight: 500;
+  line-height: 1.3; color: #dfe5eb;
+}
+.cg-chevron {
+  width: 11px; height: 11px; flex-shrink: 0;
+  color: var(--spine-muted); transition: transform .2s;
+}
+.chapter-group.open .cg-chevron { transform: rotate(180deg); }
+.chapter-group.active .cg-num { color: var(--accent-2); }
+.chapter-group.active .cg-title { color: #fff; }
+
+.chapter-links { display: none; padding: 0 0 9px; }
+.chapter-group.open .chapter-links { display: block; }
+
+.side-link {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 7px;
+  padding: 6px 16px 6px 24px;
+  border-left: 2px solid transparent;
+  text-decoration: none; color: var(--spine-muted);
+  font-size: 12px; line-height: 1.45;
+  transition: color .12s, background .12s;
+}
+.side-link .sn {
+  font-family: var(--mono); font-size: 9px; color: #5f6a75; padding-top: 2px;
+}
+.side-link:hover { color: #e9eef4; background: rgba(255,255,255,.03); }
+.side-link.active {
+  color: #fff; border-left-color: var(--accent-2);
+  background: rgba(255,255,255,.055);
+}
+.side-link.active .sn { color: var(--accent-2); }
+
+/* spine footer */
+.spine-foot {
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--spine-line);
+}
+.spine-tools { display: flex; gap: 7px; }
+.tool {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 8px; cursor: pointer;
+  background: transparent; border: 1px solid var(--spine-line);
+  color: var(--spine-text);
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .07em;
+  transition: border-color .15s, color .15s;
+}
+.tool:hover { border-color: var(--accent); color: #fff; }
+.tool .icon { width: 12px; height: 12px; }
+.spine-note {
+  margin: 11px 0 0;
+  font-family: var(--mono); font-size: 8.5px; line-height: 1.65;
+  color: #5f6a75;
+}
+
+/* ---------- sheet ---------- */
+.sheet {
+  margin-left: var(--spine-w);
+  min-height: 100vh;
+  background: var(--sheet);
+}
+.sheet-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 72px 56px 104px;
+  /* Isolate the long notes column from the rest of the page so the sidebar
+     animation's width changes only lay out this subtree. No paint clipping:
+     focus rings and overflow escapes stay visible. */
+  contain: layout style;
+}
+
+/* masthead */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 186px;
+  gap: 48px;
+  align-items: end;
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--ink);
+}
+.mast-kicker {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .05em; color: var(--accent);
+}
+.mast-title {
+  margin-top: 18px;
+  font-size: clamp(44px, 4.8vw, 62px);
+  font-weight: 600; line-height: .94; letter-spacing: -.038em;
+  color: var(--ink);
+}
+.mast-outline { color: var(--ink); }
+@supports (-webkit-text-stroke: 1px #000) {
+  .mast-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+}
+.mast-sub {
+  margin-top: 20px; max-width: 62ch;
+  font-size: 14.5px; line-height: 1.65; color: var(--body);
+}
+.mast-spec {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+  display: grid; gap: 8px;
+}
+.spec-row {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .03em;
+  color: var(--muted);
+}
+.spec-row b { color: var(--ink); font-weight: 500; }
+.mast-hint {
+  margin: 18px 0 0;
+  font-family: var(--mono); font-size: 9.5px; line-height: 1.8;
+  color: var(--muted);
+}
+.mast-hint .kbd { vertical-align: 1px; }
+
+/* ---------- chapter ---------- */
+.chapter {
+  --chapter-pad: 76px;              /* breathing room above the chapter heading */
+  padding-top: var(--chapter-pad);
+  /* app.js lands a chapter on its .chapter-head, ANCHOR_OFFSET below the top.
+     This margin only cancels the rule's own padding for NATIVE #cN jumps:
+     box top = scroll-padding-top (72px) + margin (-76px) = -4px, which puts
+     the heading at 72px. It does not carry the offset a second time. */
+  scroll-margin-top: calc(0px - var(--chapter-pad));
+}
+.chapter-head {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr);
+  gap: 26px;
+  border-top: 2px solid var(--ink);
+  padding-top: 20px;
+}
+.chapter-index {
+  font-family: var(--display);
+  font-size: 94px; font-weight: 700; line-height: .78;
+  letter-spacing: -.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--faint);
+  user-select: none;
+}
+.chapter-syllabus {
+  display: block;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .05em;
+  color: var(--accent);
+}
+.chapter-title {
+  margin-top: 12px;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.04; letter-spacing: -.025em;
+}
+.chapter-lede {
+  margin: 14px 0 0; max-width: 64ch;
+  font-size: 14.5px; line-height: 1.65; color: var(--body);
+}
+.chapter-count {
+  display: flex; gap: 0; margin-top: 16px;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .03em;
+  color: var(--muted);
+}
+.chapter-count span + span::before {
+  content: '/'; margin: 0 10px; color: var(--faint);
+}
+
+/* chapter brief */
+.chapter-brief {
+  margin: 34px 0 0;
+  padding: 24px 28px 26px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  background: var(--wash);
+}
+.brief-kicker {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .05em;
+  color: var(--accent-2);
+}
+.brief-title {
+  margin: 6px 0 16px;
+  font-size: 18px; font-weight: 600;
+}
+.chapter-brief .content-block { margin-top: 16px; }
+
+/* ---------- section ---------- */
+.note-section {
+  margin-top: 58px;
+  /* no scroll-margin-top: html scroll-padding-top is the single offset */
+}
+.section-head {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 20px;
+  align-items: baseline;
+  gap: 0 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-bottom: 6px;
+}
+.section-num {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em;
+  color: var(--accent);
+}
+.section-title {
+  font-size: 24px; line-height: 1.12; letter-spacing: -.015em;
+}
+.section-link {
+  justify-self: end;
+  font-family: var(--mono); font-size: 11px; text-decoration: none;
+  color: var(--faint); opacity: 0; transition: opacity .15s, color .15s;
+}
+.section-head:hover .section-link,
+.section-link:focus-visible { opacity: 1; }
+.section-link:hover { color: var(--accent); }
+.section-body { padding-left: 80px; }
+
+.subhead {
+  display: flex; align-items: center; gap: 10px;
+  margin: 34px 0 12px;
+  font-size: 15px; font-weight: 600; letter-spacing: .005em;
+  color: var(--ink);
+}
+.subhead::before {
+  content: ''; width: 14px; height: 2px; flex-shrink: 0;
+  background: var(--accent-2);
+}
+.subhead:first-child { margin-top: 6px; }
+
+/* ---------- key terms ---------- */
+.terms {
+  margin-top: 72px;
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+  /* no scroll-margin-top: html scroll-padding-top is the single offset */
+}
+.terms-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 20px; flex-wrap: wrap;
+}
+.terms-kicker {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .05em;
+  color: var(--accent-2);
+}
+.terms-title { margin-top: 4px; font-size: 20px; font-weight: 600; }
+.terms-tools { display: flex; align-items: center; gap: 12px; }
+.terms-input {
+  width: 180px; padding: 6px 0;
+  background: transparent; border: 0; border-bottom: 1px solid var(--line);
+  font-family: var(--mono); font-size: 10px; color: var(--ink);
+}
+.terms-input::placeholder { color: var(--faint); }
+.terms-input:focus { outline: none; border-bottom-color: var(--accent); }
+.terms-count {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em;
+  color: var(--muted); white-space: nowrap;
+}
+.terms-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px; margin-top: 6px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.def-card { background: var(--sheet); padding: 13px 15px; }
+.def-card.hide { display: none; }
+.def-term {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .03em;
+  color: var(--ink); line-height: 1.35; margin-bottom: 5px;
+}
+.def-body { font-size: 13.5px; line-height: 1.6; color: var(--body); }
+.terms-group { margin-top: 22px; }
+.terms-group-title {
+  margin-bottom: 8px;
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .03em; color: var(--muted);
+}
+.terms-empty {
+  margin-top: 14px; padding: 18px;
+  border: 1px dashed var(--line);
+  font-family: var(--mono); font-size: 10px; color: var(--muted);
+  text-align: center;
+}
+.terms-empty[hidden] { display: none; }
+
+/* ---------- recap ---------- */
+.recap {
+  margin-top: 40px;
+  padding: 20px 26px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  background: var(--wash);
+}
+.recap-kicker {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .05em;
+  color: var(--accent);
+}
+.recap ul {
+  list-style: none; margin: 12px 0 0; padding: 0;
+  columns: 2; column-gap: 36px;
+}
+.recap li {
+  position: relative; break-inside: avoid;
+  padding-left: 16px; margin-bottom: 9px;
+  font-size: 13px; line-height: 1.6; color: var(--body);
+}
+.recap li::before {
+  content: ''; position: absolute; left: 0; top: .62em;
+  width: 5px; height: 5px; background: var(--accent-2);
+}
+
+/* ---------- footer ---------- */
+.doc-footer {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 32px;
+  margin-top: 96px; padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.df-left { display: flex; gap: 14px; align-items: flex-start; }
+.df-mark {
+  width: 34px; height: 34px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  font-family: var(--display); font-size: 12px; font-weight: 700;
+  color: var(--accent);
+}
+.df-title { font-family: var(--display); font-size: 13px; font-weight: 600; margin: 0 0 4px; }
+.df-meta { font-family: var(--mono); font-size: 8.5px; line-height: 1.6; color: var(--muted); margin: 0; }
+.df-right { text-align: right; }
+.df-note { font-family: var(--mono); font-size: 8.5px; line-height: 1.7; color: var(--muted); margin: 0; }
+.df-top {
+  display: inline-block; margin-top: 8px;
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em;
+  color: var(--accent); text-decoration: none;
+}
+
+/* ---------- floating top ---------- */
+.to-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 70;
+  width: 36px; height: 36px; display: grid; place-items: center;
+  background: var(--sheet); border: 1px solid var(--line);
+  color: var(--ink); cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, border-color .2s;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { border-color: var(--accent); }
+.to-top svg { width: 14px; height: 14px; }
+
+/* ---------- narrow fallback ---------- */
+@media (max-width: 1180px) {
+  :root { --spine-w: 264px; }
+  .sheet-inner { padding-left: 40px; padding-right: 40px; }
+  .section-body { padding-left: 64px; }
+  .section-head { grid-template-columns: 52px minmax(0, 1fr) 20px; }
+  .chapter-head { grid-template-columns: 110px minmax(0, 1fr); }
+  .chapter-index { font-size: 78px; }
+}
+@media (max-width: 900px) {
+  .spine { display: none; }
+  .spine-reveal, html[data-spine="collapsed"] .spine-reveal { display: none; }
+  .sheet { margin-left: 0; }
+  .progress { left: 0; }
+  .sheet-inner { padding: 42px 22px 72px; }
+  .masthead { grid-template-columns: 1fr; gap: 24px; }
+  .mast-spec { grid-template-columns: 1fr 1fr; border-left: 0; padding-left: 0; }
+  .chapter-head { grid-template-columns: 1fr; }
+  .chapter-index { font-size: 64px; }
+  .section-body { padding-left: 0; }
+  .section-head { grid-template-columns: 44px minmax(0, 1fr) 18px; }
+  .terms-grid { grid-template-columns: 1fr; }
+  .recap ul { columns: 1; }
+}

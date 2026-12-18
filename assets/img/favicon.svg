@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Organic Chemistry Notes">
+  <rect width="64" height="64" fill="#0a0d10"/>
+  <g fill="none" stroke="#2444e0" stroke-linejoin="round">
+    <path d="M32 10 L50 20.5 L50 41.5 L32 52 L14 41.5 L14 20.5 Z" stroke-width="2.2"/>
+    <path d="M32 18 L43.4 24.6 L43.4 37.4 L32 44 L20.6 37.4 L20.6 24.6 Z" stroke-width="1" opacity=".45"/>
+  </g>
+  <circle cx="32" cy="31" r="3.4" fill="#e94f26"/>
+</svg>
